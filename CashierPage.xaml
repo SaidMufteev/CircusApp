@@ -1,0 +1,122 @@
+﻿<Page x:Class="CircusApp.CashierPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Кассир" FontFamily="Segoe UI" Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" Margin="0,0,0,15">
+            <Button DockPanel.Dock="Right" Content="Выйти" Width="100" Height="35" Click="Logout_Click"/>
+            <TextBlock Text="Касса цирка" FontSize="28" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="480"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ЛЕВАЯ ПАНЕЛЬ: ОФОРМЛЕНИЕ -->
+            <Border Grid.Column="0" Background="White" CornerRadius="8" Padding="20" Margin="0,0,15,0">
+                <Border.Effect>
+                    <DropShadowEffect Color="Black" Opacity="0.1" BlurRadius="10" ShadowDepth="2"/>
+                </Border.Effect>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Новый заказ" FontSize="20" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,15"/>
+
+                        <TextBlock Text="ФИО Покупателя (кто платит):*" FontSize="14" Margin="0,0,0,5"/>
+                        <TextBox Name="ClientNameTB" Margin="0,0,0,10" Padding="5"/>
+
+                        <TextBlock Text="Сеанс:*" FontSize="14" Margin="0,0,0,5"/>
+                        <ComboBox Name="SessionCB" Width="400" HorizontalAlignment="Left" Margin="0,0,0,15" Padding="5">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <Run Text="{Binding Представления.Название}"/> | 
+                                        <Run Text="{Binding Дата_начала, StringFormat=\{0:dd.MM.yyyy\}}"/> | 
+                                        <Run Text="{Binding Представления.Цена}"/> руб.
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+
+                        <TextBlock Text="Добавление билета:" FontSize="16" FontWeight="Bold" Margin="0,0,0,5"/>
+
+                        <!-- ПОЛЯ ДЛЯ ВВОДА ОДНОГО БИЛЕТА -->
+                        <Grid Margin="0,0,0,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Сектор" FontSize="12" Margin="0,0,5,0"/>
+                            <TextBlock Grid.Column="1" Text="Ряд" FontSize="12" Margin="0,0,5,0"/>
+                            <TextBlock Grid.Column="2" Text="Место" FontSize="12" Margin="0,0,5,0"/>
+                            <TextBlock Grid.Column="3" Text="Кто пойдет (ФИО)" FontSize="12"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Name="SectorTB" Padding="5" Margin="0,0,5,0"/>
+                            <TextBox Grid.Column="1" Name="RowTB" Padding="5" Margin="0,0,5,0"/>
+                            <TextBox Grid.Column="2" Name="SeatTB" Padding="5" Margin="0,0,5,0"/>
+                            <TextBox Grid.Column="3" Name="VisitorTB" Padding="5" Margin="0,0,5,0" ToolTip="Если пусто, считается, что билет для покупателя"/>
+                        </Grid>
+
+                        <Button Content="+ Добавить этот билет в заказ" Height="30" Background="#1976D2" Click="AddTicketBtn_Click" Margin="0,0,0,15"/>
+
+                        <!-- СПИСОК ДОБАВЛЕННЫХ БИЛЕТОВ -->
+                        <DataGrid Name="CartGrid" Height="180" AutoGenerateColumns="False" IsReadOnly="True" Background="#F9F9F9">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Сектор" Binding="{Binding Sector}" Width="60"/>
+                                <DataGridTextColumn Header="Ряд" Binding="{Binding Row}" Width="50"/>
+                                <DataGridTextColumn Header="Место" Binding="{Binding Seat}" Width="60"/>
+                                <DataGridTextColumn Header="Кому (ФИО)" Binding="{Binding DisplayName}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <Button Content="Удалить выбранный билет" Height="25" Background="#D32F2F" Click="RemoveTicketBtn_Click" Margin="0,5,0,15"/>
+
+                        <TextBlock Name="TotalSumTB" Text="Итого: 0 руб." FontSize="18" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,15"/>
+
+                        <Button Content="Оформить заказ" Height="45" FontSize="16" Click="SaveOrderBtn_Click"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- ПРАВАЯ ПАНЕЛЬ: СПИСОК ЗАКАЗОВ -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                    <Button DockPanel.Dock="Right" Content="Печать билетов (PDF)" Width="180" Height="35" Background="#1976D2" Click="ExportPdfBtn_Click"/>
+                    <TextBlock Text="Список заказов" FontSize="20" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" VerticalAlignment="Center"/>
+                </DockPanel>
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="С:" Foreground="Black" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <DatePicker Name="StartDateDP" Width="120" SelectedDateChanged="FilterDate_Changed"/>
+                    <TextBlock Text="По:" Foreground="Black" VerticalAlignment="Center" Margin="15,0,5,0"/>
+                    <DatePicker Name="EndDateDP" Width="120" SelectedDateChanged="FilterDate_Changed"/>
+                </StackPanel>
+
+                <DataGrid Grid.Row="2" Name="MyOrdersGrid">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding ID_Заказа}" Width="60"/>
+                        <DataGridTextColumn Header="Покупатель" Binding="{Binding ФИО_Клиента}" Width="*"/>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding Дата_заказа, StringFormat=\{0:dd.MM.yyyy HH:mm\}}" Width="120"/>
+                        <DataGridTextColumn Header="Сумма" Binding="{Binding Сумма, StringFormat=\{0\} руб.}" Width="100"/>
+                        <DataGridTextColumn Header="Статус" Binding="{Binding Статус}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>

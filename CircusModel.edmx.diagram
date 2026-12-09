@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="abb2b3b5945440568f2bca5e3524e749" Name="Diagram1" ZoomLevel="101">
+        <EntityTypeShape EntityType="CircusModel.Билеты" Width="1.5" PointX="7.5" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Группа_Представления" Width="1.5" PointX="5.25" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Заказы" Width="1.5" PointX="5.25" PointY="16" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Места_Гастролей" Width="1.5" PointX="3" PointY="16.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Пользователи" Width="1.5" PointX="3" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Представления" Width="1.5" PointX="3" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Работники" Width="1.5" PointX="0.75" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Расписание_Гастролей" Width="1.5" PointX="5.25" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Роли" Width="1.5" PointX="3" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CircusModel.Роли_Пользователей" Width="1.5" PointX="0.75" PointY="1.75" IsExpanded="true" />
+        <AssociationConnector Association="CircusModel.FK__Билеты__ID_Заказ__656C112C" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Билеты__ID_Сеанс__66603565" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Группа_Пр__ID_Пр__693CA210" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Группа_Пр__ID_Ра__6A30C649" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Группа_Пр__ID_Ро__6B24EA82" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Расписани__ID_Ме__5EBF139D" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Пользоват__ID_Ра__534D60F1" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Пользоват__ID_Ро__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Представл__ID_Ди__59063A47" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Представл__ID_Ре__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Представл__ID_Ху__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="CircusModel.FK__Расписани__ID_Пр__5DCAEF64" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
