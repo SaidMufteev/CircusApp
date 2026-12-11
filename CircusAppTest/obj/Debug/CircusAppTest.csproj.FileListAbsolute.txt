@@ -1,0 +1,17 @@
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\bin\Debug\CircusAppTest.dll
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\bin\Debug\CircusAppTest.pdb
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\bin\Debug\CircusApp.exe
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.dll
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.Extensions.dll
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\bin\Debug\EntityFramework.dll
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\bin\Debug\CircusApp.pdb
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\bin\Debug\CircusApp.exe.config
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.xml
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\bin\Debug\Microsoft.VisualStudio.TestPlatform.TestFramework.Extensions.xml
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\bin\Debug\EntityFramework.xml
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\bin\Debug\ru\EntityFramework.resources.dll
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\obj\Debug\CircusAppTest.csproj.AssemblyReference.cache
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\obj\Debug\CircusAppTest.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\obj\Debug\CircusAp.A4F6FB8C.Up2Date
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\obj\Debug\CircusAppTest.dll
+C:\Users\Admin\Desktop\Тех\4 курс\Курсач\CircusAppTest\obj\Debug\CircusAppTest.pdb
