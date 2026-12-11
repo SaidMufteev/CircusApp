@@ -42,7 +42,6 @@
 
                         <TextBlock Text="Добавление билета:" FontSize="16" FontWeight="Bold" Margin="0,0,0,5"/>
 
-                        <!-- ПОЛЯ ДЛЯ ВВОДА ОДНОГО БИЛЕТА -->
                         <Grid Margin="0,0,0,5">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="60"/>
@@ -71,7 +70,6 @@
 
                         <Button Content="+ Добавить этот билет в заказ" Height="30" Background="#1976D2" Click="AddTicketBtn_Click" Margin="0,0,0,15"/>
 
-                        <!-- СПИСОК ДОБАВЛЕННЫХ БИЛЕТОВ -->
                         <DataGrid Name="CartGrid" Height="180" AutoGenerateColumns="False" IsReadOnly="True" Background="#F9F9F9">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Сектор" Binding="{Binding Sector}" Width="60"/>

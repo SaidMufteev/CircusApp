@@ -8,19 +8,21 @@ using System.Windows.Documents;
 
 namespace CircusApp
 {
-    // Класс для добавленных билетов
     public class CartTicket
     {
         public string Sector { get; set; }
         public int? Row { get; set; }
         public int? Seat { get; set; }
-        public string VisitorName { get; set; } // Реальное имя гостя (или покупателя)
-        public string DisplayName { get; set; } // Для красивого вывода в таблице
+        public string VisitorName { get; set; }
+        public string DisplayName { get; set; }
     }
 
     public partial class CashierPage : Page
     {
         private List<CartTicket> _cart = new List<CartTicket>();
+
+        // ВНЕДРЯЕМ НАШ КЛАСС ЛОГИКИ
+        private CircusLogic _logic = new CircusLogic();
 
         public CashierPage()
         {
@@ -56,43 +58,44 @@ namespace CircusApp
 
         private void FilterDate_Changed(object sender, SelectionChangedEventArgs e) { if (IsLoaded) LoadMyOrders(); }
 
-        // ДОБАВЛЕНИЕ БИЛЕТА
+        // ДОБАВЛЕНИЕ БИЛЕТА С ПРОВЕРКОЙ ЧЕРЕЗ CIRCUSLOGIC
         private void AddTicketBtn_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(SeatTB.Text))
+            // 1. Проверка ряда (от 1 до 20)
+            if (!_logic.IsValidRow(RowTB.Text, out int row))
             {
-                MessageBox.Show("Введите хотя бы номер места!");
+                MessageBox.Show($"Введите корректный ряд (от {CircusLogic.MinRow} до {CircusLogic.MaxRow})!");
                 return;
             }
 
-            int.TryParse(RowTB.Text, out int row);
-            int.TryParse(SeatTB.Text, out int seat);
+            // 2. Проверка места (от 1 до 50)
+            if (!_logic.IsValidSeat(SeatTB.Text, out int seat))
+            {
+                MessageBox.Show($"Введите корректное место (от {CircusLogic.MinSeat} до {CircusLogic.MaxSeat})!");
+                return;
+            }
+
+            // 3. Проверка на максимальное количество билетов (до 10)
+            // ИСПРАВЛЕНИЕ: Переводим (_cart.Count + 1) в строку и используем out _
+            if (!_logic.IsValidTicketCount((_cart.Count + 1).ToString(), out _))
+            {
+                MessageBox.Show($"В один заказ можно добавить не более {CircusLogic.MaxTickets} билетов!");
+                return;
+            }
+
             string sector = string.IsNullOrWhiteSpace(SectorTB.Text) ? null : SectorTB.Text.Trim();
-
-            // Если имя гостя не введено, считаем, что билет для самого покупателя
             string visitorName = string.IsNullOrWhiteSpace(VisitorTB.Text) ? ClientNameTB.Text.Trim() : VisitorTB.Text.Trim();
-
-            // Для отображения в таблице (если это сам покупатель, пишем "Покупатель")
             string displayName = string.IsNullOrWhiteSpace(VisitorTB.Text) ? "(Сам покупатель)" : visitorName;
 
-            _cart.Add(new CartTicket
-            {
-                Sector = sector,
-                Row = row > 0 ? row : (int?)null,
-                Seat = seat > 0 ? seat : (int?)null,
-                VisitorName = visitorName,
-                DisplayName = displayName
-            });
+            _cart.Add(new CartTicket { Sector = sector, Row = row, Seat = seat, VisitorName = visitorName, DisplayName = displayName });
 
             CartGrid.ItemsSource = null;
             CartGrid.ItemsSource = _cart;
 
-            // Очищаем поля для следующего билета
             RowTB.Text = ""; SeatTB.Text = ""; VisitorTB.Text = "";
             UpdateTotalSum();
         }
 
-        // УДАЛЕНИЕ ИЗ СПИСКА
         private void RemoveTicketBtn_Click(object sender, RoutedEventArgs e)
         {
             if (CartGrid.SelectedItem is CartTicket selected)
@@ -104,16 +107,20 @@ namespace CircusApp
             }
         }
 
-        // ПЕРЕСЧЕТ СУММЫ
         private void UpdateTotalSum()
         {
             if (SessionCB.SelectedItem is Расписание_Гастролей session)
-                TotalSumTB.Text = $"Итого: {session.Представления.Цена * _cart.Count:C}";
+            {
+                // ИСПОЛЬЗУЕМ НАШ МЕТОД ДЛЯ РАСЧЕТА СУММЫ
+                decimal total = _logic.CalculateTotalPrice(session.Представления.Цена, _cart.Count);
+                TotalSumTB.Text = $"Итого: {total:C}";
+            }
             else
+            {
                 TotalSumTB.Text = "Итого: 0 руб.";
+            }
         }
 
-        // СОХРАНЕНИЕ
         private void SaveOrderBtn_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(ClientNameTB.Text) || SessionCB.SelectedItem == null)
@@ -130,7 +137,9 @@ namespace CircusApp
                 {
                     var session = (Расписание_Гастролей)SessionCB.SelectedItem;
                     decimal price = session.Представления.Цена;
-                    totalSum = price * _cart.Count;
+
+                    // СЧИТАЕМ СУММУ ЧЕРЕЗ CIRCUSLOGIC
+                    totalSum = _logic.CalculateTotalPrice(price, _cart.Count);
 
                     var order = new Заказы
                     {
@@ -153,7 +162,7 @@ namespace CircusApp
                             Ряд = item.Row,
                             Место = item.Seat,
                             Сектор = item.Sector,
-                            ФИО_Гостя = item.VisitorName // Сохраняем имя (гостя или покупателя)
+                            ФИО_Гостя = item.VisitorName
                         };
                         context.Билеты.Add(ticket);
                     }
@@ -168,7 +177,6 @@ namespace CircusApp
             catch (Exception ex) { MessageBox.Show("Ошибка: " + ex.Message); }
         }
 
-        // ПЕЧАТЬ
         private void ExportPdfBtn_Click(object sender, RoutedEventArgs e)
         {
             if (MyOrdersGrid.SelectedItem == null) { MessageBox.Show("Выберите заказ!"); return; }
